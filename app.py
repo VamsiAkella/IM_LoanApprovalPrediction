@@ -38,6 +38,11 @@ input_data = pd.DataFrame({
     "Property_Area": [Property_Area]
 })
 
+input_data["Dependents"] = input_data["Dependents"].replace("3+", 3).astype(int)
+input_data["Credit_History"] = input_data["Credit_History"].astype(int)
+input_data["Loan_Amount_Term"] = input_data["Loan_Amount_Term"].astype(float)
+input_data["LoanAmount"] = input_data["LoanAmount"].astype(float)
+
 # ---- PREDICTION ----
 if st.button("Predict Loan Status"):
     prediction = model.predict(input_data)
